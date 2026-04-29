@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Part I — What Is Power? – Power Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./part2.html" rel="next">
+<link href="./intro.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part1.html">Part I — What Is Power?</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Power Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reader Contract</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Part I — What Is Power?</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part II — Forms of Power</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part III — Power in Human Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part IV — Power Dynamics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part V — Power Diagnosis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendices</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chapter-1-power-as-capacity-to-shape-action" id="toc-chapter-1-power-as-capacity-to-shape-action" class="nav-link active" data-scroll-target="#chapter-1-power-as-capacity-to-shape-action">Chapter 1 — Power as Capacity to Shape Action</a>
+  <ul class="collapse">
+  <li><a href="#chapter-mission" id="toc-chapter-mission" class="nav-link" data-scroll-target="#chapter-mission">Chapter Mission</a></li>
+  <li><a href="#core-question" id="toc-core-question" class="nav-link" data-scroll-target="#core-question">Core Question</a></li>
+  <li><a href="#main-argument" id="toc-main-argument" class="nav-link" data-scroll-target="#main-argument">Main Argument</a></li>
+  <li><a href="#conceptual-model" id="toc-conceptual-model" class="nav-link" data-scroll-target="#conceptual-model">Conceptual Model</a></li>
+  <li><a href="#key-distinctions" id="toc-key-distinctions" class="nav-link" data-scroll-target="#key-distinctions">Key Distinctions</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#boundary-and-misuse" id="toc-boundary-and-misuse" class="nav-link" data-scroll-target="#boundary-and-misuse">Boundary and Misuse</a></li>
+  <li><a href="#connection-to-other-systems" id="toc-connection-to-other-systems" class="nav-link" data-scroll-target="#connection-to-other-systems">Connection to Other Systems</a></li>
+  <li><a href="#personal-use" id="toc-personal-use" class="nav-link" data-scroll-target="#personal-use">Personal Use</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary">Chapter Summary</a></li>
+  </ul></li>
+  <li><a href="#chapter-2-resources-dependence-and-control" id="toc-chapter-2-resources-dependence-and-control" class="nav-link" data-scroll-target="#chapter-2-resources-dependence-and-control">Chapter 2 — Resources, Dependence, and Control</a>
+  <ul class="collapse">
+  <li><a href="#chapter-mission-1" id="toc-chapter-mission-1" class="nav-link" data-scroll-target="#chapter-mission-1">Chapter Mission</a></li>
+  <li><a href="#core-question-1" id="toc-core-question-1" class="nav-link" data-scroll-target="#core-question-1">Core Question</a></li>
+  <li><a href="#main-argument-1" id="toc-main-argument-1" class="nav-link" data-scroll-target="#main-argument-1">Main Argument</a></li>
+  <li><a href="#conceptual-model-1" id="toc-conceptual-model-1" class="nav-link" data-scroll-target="#conceptual-model-1">Conceptual Model</a></li>
+  <li><a href="#key-distinctions-1" id="toc-key-distinctions-1" class="nav-link" data-scroll-target="#key-distinctions-1">Key Distinctions</a></li>
+  <li><a href="#examples-1" id="toc-examples-1" class="nav-link" data-scroll-target="#examples-1">Examples</a></li>
+  <li><a href="#boundary-and-misuse-1" id="toc-boundary-and-misuse-1" class="nav-link" data-scroll-target="#boundary-and-misuse-1">Boundary and Misuse</a></li>
+  <li><a href="#connection-to-other-systems-1" id="toc-connection-to-other-systems-1" class="nav-link" data-scroll-target="#connection-to-other-systems-1">Connection to Other Systems</a></li>
+  <li><a href="#personal-use-1" id="toc-personal-use-1" class="nav-link" data-scroll-target="#personal-use-1">Personal Use</a></li>
+  <li><a href="#chapter-summary-1" id="toc-chapter-summary-1" class="nav-link" data-scroll-target="#chapter-summary-1">Chapter Summary</a></li>
+  </ul></li>
+  <li><a href="#chapter-3-authority-legitimacy-and-obedience" id="toc-chapter-3-authority-legitimacy-and-obedience" class="nav-link" data-scroll-target="#chapter-3-authority-legitimacy-and-obedience">Chapter 3 — Authority, Legitimacy, and Obedience</a>
+  <ul class="collapse">
+  <li><a href="#chapter-mission-2" id="toc-chapter-mission-2" class="nav-link" data-scroll-target="#chapter-mission-2">Chapter Mission</a></li>
+  <li><a href="#core-question-2" id="toc-core-question-2" class="nav-link" data-scroll-target="#core-question-2">Core Question</a></li>
+  <li><a href="#main-argument-2" id="toc-main-argument-2" class="nav-link" data-scroll-target="#main-argument-2">Main Argument</a></li>
+  <li><a href="#conceptual-model-2" id="toc-conceptual-model-2" class="nav-link" data-scroll-target="#conceptual-model-2">Conceptual Model</a></li>
+  <li><a href="#key-distinctions-2" id="toc-key-distinctions-2" class="nav-link" data-scroll-target="#key-distinctions-2">Key Distinctions</a></li>
+  <li><a href="#examples-2" id="toc-examples-2" class="nav-link" data-scroll-target="#examples-2">Examples</a></li>
+  <li><a href="#boundary-and-misuse-2" id="toc-boundary-and-misuse-2" class="nav-link" data-scroll-target="#boundary-and-misuse-2">Boundary and Misuse</a></li>
+  <li><a href="#connection-to-other-systems-2" id="toc-connection-to-other-systems-2" class="nav-link" data-scroll-target="#connection-to-other-systems-2">Connection to Other Systems</a></li>
+  <li><a href="#personal-use-2" id="toc-personal-use-2" class="nav-link" data-scroll-target="#personal-use-2">Personal Use</a></li>
+  <li><a href="#chapter-summary-2" id="toc-chapter-summary-2" class="nav-link" data-scroll-target="#chapter-summary-2">Chapter Summary</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Part I — What Is Power?</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Part Mission: This part establishes the foundation of power architecture. It defines power as a structural capacity, distinguishes forms of power, and explains resources, dependency, legitimacy, and authority. By the end of this part, the reader will have a coherent conceptual vocabulary for identifying, analyzing, and reasoning about power in any human system — whether in organizations, markets, communities, technology platforms, or political institutions.</p>
+<hr>
+<section id="chapter-1-power-as-capacity-to-shape-action" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-1-power-as-capacity-to-shape-action">Chapter 1 — Power as Capacity to Shape Action</h2>
+<section id="chapter-mission" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-mission">Chapter Mission</h3>
+<p>This chapter introduces the most fundamental concept of the entire book: power as <em>capacity to shape action</em>. It distinguishes power from its common conflations with force, domination, or authority, and establishes a relational, structural definition that will serve as the foundation for all later chapters.</p>
+</section>
+<section id="core-question" class="level3">
+<h3 class="anchored" data-anchor-id="core-question">Core Question</h3>
+<p>What is power, in the most general and analytically useful sense, before we attach any moral judgment or specific mechanism to it?</p>
+</section>
+<section id="main-argument" class="level3">
+<h3 class="anchored" data-anchor-id="main-argument">Main Argument</h3>
+<p>Power is best understood as the <strong>capacity to shape the field of possible action</strong> for oneself or others. This definition has three crucial features. First, it is <em>capacity</em>, not necessarily exercise — power can exist without being used. Second, it targets <em>action</em>, not merely behavior — action includes intention, choice, and meaning, not just observable movement. Third, it operates on a <em>field of possibilities</em>, not a single outcome — power changes the landscape of what can be done, what is considered, what is chosen, and what is foreclosed.</p>
+<p>This definition avoids reducing power to force, money, or office. It allows us to see power wherever someone’s range of possible action is expanded or constrained — by a parent setting a bedtime, by a platform deciding what content to surface, by a contract limiting future options, by a reputation system making certain behaviors costly, or by a law that prohibits or mandates.</p>
+<p>The field-of-possible-action framing has an important implication: power is not merely about getting someone to do what you want in a single moment. It is about structuring the landscape in which choices arise. A choice architecture that makes one option the default, another option costly, and a third option invisible has already shaped action before any decision is made. This is why power is often most effective when it operates before anyone notices it operating.</p>
+<p>Importantly, power is not inherently evil. The same capacity that enables exploitation also enables protection, coordination, and organization. A firefighter directing people out of a burning building is shaping action; a warden locking a prisoner is shaping action. The architecture of the situation — not the mere fact of power — determines its ethical character. A surgeon’s power over an anesthetized patient and a kidnapper’s power over a captive are both capacities to shape action, but their moral, institutional, and structural contexts could hardly be more different.</p>
+</section>
+<section id="conceptual-model" class="level3">
+<h3 class="anchored" data-anchor-id="conceptual-model">Conceptual Model</h3>
+<p>We model power with four dimensions that together describe any instance of power-in-relation:</p>
+<ol type="1">
+<li><strong>Scope</strong> — what actions or domains are affected. A teacher has power over a student’s grades but not over their diet. Scope defines the boundaries of power.</li>
+<li><strong>Weight</strong> — how much the power matters to those affected. A minor inconvenience is light; a life-altering constraint is heavy.</li>
+<li><strong>Domain</strong> — who is subject to the power and who exercises it. Power is always between actors, whether individuals, groups, or institutions.</li>
+<li><strong>Mechanism</strong> — the means by which power operates. This can be direct or indirect, visible or invisible, personal or structural.</li>
+</ol>
+<p>These dimensions interact. A power relation with narrow scope and light weight may go unnoticed; one with broad scope and heavy weight invites resistance. A mechanism that is invisible (e.g., algorithmic curation shaping what information reaches you) may be harder to resist than one that is visible (e.g., a posted speed limit).</p>
+</section>
+<section id="key-distinctions" class="level3">
+<h3 class="anchored" data-anchor-id="key-distinctions">Key Distinctions</h3>
+<p><strong>Enabling vs.&nbsp;constraining power.</strong> Power can expand possibilities (enabling) or restrict them (constraining). A mentor enabling a protégé’s career and a censor constraining public speech both exercise power, but in opposite directions. Most real power relations involve both: a contract enables exchange but constrains future options; a platform enables connection but constrains visibility through its algorithm.</p>
+<p><strong>Direct vs.&nbsp;indirect power.</strong> Direct power operates through explicit intervention — an order, a law, a payment. Indirect power shapes the context in which choices are made — setting the agenda, framing the narrative, designing the default. Indirect power is often harder to detect and therefore harder to resist.</p>
+<p><strong>Visible vs.&nbsp;invisible power.</strong> Visible power operates through observable rules, decisions, and authorities. Invisible power works through taken-for-granted assumptions, internalized norms, and unnoticed structural constraints. The most effective power is often the power that is not recognized as power.</p>
+<p><strong>Personal vs.&nbsp;structural power.</strong> Personal power resides in an individual’s characteristics — expertise, charisma, physical strength, persuasive skill. Structural power resides in positions, rules, institutions, and systems — a judge’s authority, a platform’s terms of service, a market’s pricing mechanism. Structural power persists even when individuals change. A new CEO inherits the structural power of the office; a new citizen inherits the structural constraints and enablements of the legal system. Confusing personal power with structural power is a common error: an individual may appear powerful when in fact it is the position that carries the weight.</p>
+</section>
+<section id="examples" class="level3">
+<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<p><em>Example 1 — Direct, visible, constraining power.</em> A traffic light stops a driver at an intersection. The light itself has no force, but the legal system backing it, the social expectation of compliance, and the risk of penalty shape the driver’s action. The driver’s field of possible action is narrowed: they cannot proceed until the light changes.</p>
+<p><em>Example 2 — Indirect, invisible, enabling power.</em> A recommendation algorithm on a video platform rearranges what content is visible to a user. It does not force the user to watch anything, but by shaping what appears and in what order, it influences attention, interest, and ultimately choice. The user’s field of possible action is shaped, not commanded.</p>
+<p><em>Example 3 — Structural, diffused power.</em> A professional certification requirement for a specific career excludes those who cannot afford the training, pass the exam, or navigate the application process. No single person exercises this power; it is embedded in the structure of the profession. The field of possible employment is constrained for some, enabled for others.</p>
+</section>
+<section id="boundary-and-misuse" class="level3">
+<h3 class="anchored" data-anchor-id="boundary-and-misuse">Boundary and Misuse</h3>
+<p>This model of power as capacity to shape action is intentionally broad. Its strength is generality; its risk is overreach. Not every influence is power in a meaningful political or organizational sense. If the concept becomes too broad, it loses analytical bite. We must distinguish between power and mere influence, persuasion, or context. A friend’s advice shapes your action, but calling that “power” may dilute the term’s usefulness for analyzing structured asymmetries.</p>
+<p>Additionally, this definition can be misused to equate all social relations with domination — to see power everywhere and therefore nowhere worth resisting. The goal is precision, not paranoia.</p>
+</section>
+<section id="connection-to-other-systems" class="level3">
+<h3 class="anchored" data-anchor-id="connection-to-other-systems">Connection to Other Systems</h3>
+<p>This chapter lays the conceptual groundwork for all subsequent parts. Chapter 2 will examine one specific mechanism of power — resource control and dependency — in depth. Chapter 3 will examine another — authority and legitimacy. Part II will examine how power operates through rules and enforcement. Part III will examine narrative and information. Part IV will examine resistance and exit. Part V will examine how power scales through institutions and technology.</p>
+</section>
+<section id="personal-use" class="level3">
+<h3 class="anchored" data-anchor-id="personal-use">Personal Use</h3>
+<p>The reader can apply this model immediately by observing any situation and asking: <em>Who is shaping whose field of possible action? Through what mechanism? With what scope and weight? Is this power enabling or constraining, visible or invisible, personal or structural?</em> This habit of structural observation is the first skill of power literacy.</p>
+</section>
+<section id="chapter-summary" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-summary">Chapter Summary</h3>
+<p>Power is the capacity to shape the field of possible action. It can be enabling or constraining, direct or indirect, visible or invisible, personal or structural. This relational, dimensional definition avoids conflating power with any single mechanism (force, money, authority) and provides a foundation for the more specific analyses that follow.</p>
+<hr>
+</section>
+</section>
+<section id="chapter-2-resources-dependence-and-control" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-2-resources-dependence-and-control">Chapter 2 — Resources, Dependence, and Control</h2>
+<section id="chapter-mission-1" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-mission-1">Chapter Mission</h3>
+<p>This chapter examines one of the most concrete and pervasive mechanisms of power: the control of resources that others need. It introduces the concepts of dependency, replaceability, and bargaining power, and shows how resource asymmetries create systematic advantages — and vulnerabilities — in human relationships.</p>
+</section>
+<section id="core-question-1" class="level3">
+<h3 class="anchored" data-anchor-id="core-question-1">Core Question</h3>
+<p>How does controlling something another actor needs translate into power over that actor, and what determines the strength of that power?</p>
+</section>
+<section id="main-argument-1" class="level3">
+<h3 class="anchored" data-anchor-id="main-argument-1">Main Argument</h3>
+<p>Power arises from <strong>asymmetric dependence</strong>: when Actor A controls a resource that Actor B needs and cannot easily obtain elsewhere, Actor A can shape Actor B’s action. The strength of this power is determined by three factors: the <strong>importance</strong> of the resource to B, the <strong>scarcity</strong> of alternatives available to B, and the <strong>cost of switching</strong> from A to another provider. When all three are high, A’s power over B is at its maximum. When any one is low, the power relation weakens.</p>
+<p>This mechanism is universal. It operates in employment (the employer controls wages the worker needs), in commerce (the platform controls access to customers the seller needs), in relationships (one partner controls resources the other depends on), and in geopolitics (one state controls energy supplies another state needs). The underlying logic is the same regardless of the domain. Wherever there is need and concentration, there is potential for resource-based power.</p>
+<p>Crucially, resource-based power is not merely economic. Resources can be material (money, food, tools, shelter), social (connections, reputation, membership in a community), informational (knowledge, data, expertise, trade secrets), or institutional (legal rights, licenses, permissions, credentials). The dependency logic applies across all types, but each type has its own dynamics. Social resources, for instance, are often harder to quantify and replace than material ones. Informational resources can be shared without depletion, which changes the logic of scarcity. Recognizing the type of resource at stake is essential for understanding the nature of the dependency.</p>
+</section>
+<section id="conceptual-model-1" class="level3">
+<h3 class="anchored" data-anchor-id="conceptual-model-1">Conceptual Model</h3>
+<p>We model resource-based power with five parameters:</p>
+<ol type="1">
+<li><strong>Resource value</strong> — how important the resource is to the dependent actor’s goals or survival.</li>
+<li><strong>Concentration</strong> — how many actors control the resource. Monopoly gives maximum concentration; competition reduces it.</li>
+<li><strong>Replaceability</strong> — how easily the dependent actor can find an alternative source. Low replaceability means high dependency.</li>
+<li><strong>Switching cost</strong> — the cost (time, money, risk, relationship) of moving to an alternative. High switching costs lock actors into relationships.</li>
+<li><strong>Mutuality</strong> — whether the dependence is one-way or reciprocal. Mutual dependence creates bargaining power; one-way dependence creates subordination.</li>
+</ol>
+<p>These parameters interact. A resource that is moderately important but impossible to replace may generate more power than a highly important resource with easy substitutes. Switching costs can transform a temporary dependency into a long-term lock-in.</p>
+</section>
+<section id="key-distinctions-1" class="level3">
+<h3 class="anchored" data-anchor-id="key-distinctions-1">Key Distinctions</h3>
+<p><strong>Monopoly vs.&nbsp;gatekeeping.</strong> A monopolist controls all supply of a resource. A gatekeeper controls <em>access</em> to a resource or system, without necessarily owning it. A platform that controls which apps can run on a device is a gatekeeper, not necessarily a monopolist. Gatekeeping power is increasingly important in digital systems.</p>
+<p><strong>Bottleneck vs.&nbsp;diffuse dependency.</strong> A bottleneck creates dependency at a single critical point (a key supplier, a unique skill, a required approval). Diffuse dependency involves reliance on a system or environment rather than a specific actor (e.g., reliance on the electrical grid, the legal system, or social norms). Bottlenecks are easier to identify and target; diffuse dependencies are harder to escape because no single actor controls them.</p>
+<p><strong>Bargaining power vs.&nbsp;structural power.</strong> Bargaining power is the ability to influence the terms of an exchange, often through the threat of exit. It is situational and negotiated. Structural power is embedded in positions and systems — the power of an employer over an employee in a labor market with high unemployment, regardless of how they negotiate. Structural power persists beyond individual interactions.</p>
+<p><strong>Lock-in vs.&nbsp;preference.</strong> Lock-in occurs when an actor remains in a relationship not because they prefer it, but because leaving is too costly. This is a key distinction: a worker who stays in a job because they genuinely enjoy it has not been trapped; a worker who stays because they cannot afford to quit, despite hating the job, is locked in. Lock-in reveals the power of dependency independent of satisfaction.</p>
+</section>
+<section id="examples-1" class="level3">
+<h3 class="anchored" data-anchor-id="examples-1">Examples</h3>
+<p><em>Example 1 — Monopoly and resource value.</em> A small town has only one grocery store. Residents depend on it for food. The store can raise prices, reduce quality, or impose inconvenient hours, and residents have no alternative except traveling a long distance. The store’s power is high because the resource (food) is essential, the concentration (monopoly) is total, and the switching cost (travel) is significant.</p>
+<p><em>Example 2 — Gatekeeping and access control.</em> A cloud platform provider controls the infrastructure on which thousands of businesses run. The provider does not own these businesses, but it controls access to computing, storage, and services that are costly or impossible to replicate quickly. The businesses are dependent not because they lack alternatives in theory, but because the switching costs in practice are enormous. The platform is a gatekeeper.</p>
+<p><em>Example 3 — Mutual dependence and bargaining.</em> A freelance designer and a regular client depend on each other: the designer needs the client’s payment, and the client needs the designer’s skills. If the designer can easily find other clients but the client cannot easily find another designer with the same quality and reliability, the designer has greater bargaining power. The relationship is one of mutual dependence, but the asymmetry determines who has the upper hand.</p>
+</section>
+<section id="boundary-and-misuse-1" class="level3">
+<h3 class="anchored" data-anchor-id="boundary-and-misuse-1">Boundary and Misuse</h3>
+<p>Resource-dependence theory can easily be misused to justify exploitation. “They depend on me, so I can extract more” is a description of power, not a moral justification. The model describes how power works; it does not prescribe how it should be used. Readers should be careful not to confuse <em>is</em> with <em>ought</em>.</p>
+<p>Second, not all power is resource-based. Authority (Chapter 3), narrative (Part III), and rules (Part II) can create power independently of resource control. A police officer’s authority to direct traffic does not depend on controlling a scarce resource; it depends on legitimacy and law. Reducing all power to resources is a form of economic reductionism that this book explicitly rejects.</p>
+<p>Third, this model can be used to manipulate dependency — to create dependency where none existed, or to deepen existing dependencies for strategic advantage. Such use is a form of power-building that the ethical reader should recognize and evaluate critically.</p>
+</section>
+<section id="connection-to-other-systems-1" class="level3">
+<h3 class="anchored" data-anchor-id="connection-to-other-systems-1">Connection to Other Systems</h3>
+<p>Resource dependence is one of the fundamental mechanisms of power. It connects directly to Chapter 1’s concept of constraining power (limiting someone’s alternatives is a form of constraint). It connects to Chapter 3’s discussion of authority (legitimate authority reduces the need for resource-based leverage). It connects to Part II on rules (rules can create or break monopolies). It connects to Part IV on resistance (reducing dependency is a core resistance strategy). It connects to Part V on platforms and institutions (digital platforms are masters of gatekeeping and lock-in).</p>
+</section>
+<section id="personal-use-1" class="level3">
+<h3 class="anchored" data-anchor-id="personal-use-1">Personal Use</h3>
+<p>The reader can apply this model by auditing their own dependencies. <em>What resources do I depend on that are controlled by others? How replaceable are those resources? What would it cost me to switch? What resources do others depend on me for? Where am I locked in vs.&nbsp;where do I have genuine choice?</em> This self-audit is the first step to understanding one’s own position in power structures.</p>
+</section>
+<section id="chapter-summary-1" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-summary-1">Chapter Summary</h3>
+<p>Resource-based power arises from asymmetric dependence: when one actor controls something another needs and cannot easily replace. The strength of this power depends on resource value, concentration, replaceability, switching cost, and mutuality. This mechanism is universal across material, social, informational, and institutional domains, but it does not exhaust the forms of power.</p>
+<hr>
+</section>
+</section>
+<section id="chapter-3-authority-legitimacy-and-obedience" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-3-authority-legitimacy-and-obedience">Chapter 3 — Authority, Legitimacy, and Obedience</h2>
+<section id="chapter-mission-2" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-mission-2">Chapter Mission</h3>
+<p>This chapter examines a form of power that does not depend primarily on resource control or force: authority backed by legitimacy. It explains why people obey even when they could resist, and how stable power systems maintain themselves through justification, recognition, and internalization rather than coercion alone.</p>
+</section>
+<section id="core-question-2" class="level3">
+<h3 class="anchored" data-anchor-id="core-question-2">Core Question</h3>
+<p>Why do people voluntarily comply with commands, rules, and directives even when no one is forcing them, and what makes some authority accepted while other authority is resisted?</p>
+</section>
+<section id="main-argument-2" class="level3">
+<h3 class="anchored" data-anchor-id="main-argument-2">Main Argument</h3>
+<p><strong>Authority</strong> is the right to command and to be obeyed. <strong>Legitimacy</strong> is the belief that this right is justified. Together, they form a mechanism of power that operates through recognition rather than coercion. When an authority is perceived as legitimate, obedience becomes voluntary, habitual, and often unreflective — not because force is absent, but because compliance feels appropriate, expected, or necessary.</p>
+<p>Legitimacy can arise from multiple sources: tradition (“this is how it has always been done”), expertise (“this person knows more than I do”), law (“this is the legal process”), procedure (“the correct steps were followed”), charisma (“this leader inspires trust and vision”), morality (“this is the right thing to do”), or consent (“I agreed to this arrangement”). Different sources produce different kinds of authority and different patterns of obedience.</p>
+<p>The key insight is that <strong>legitimacy reduces the cost of power</strong>. A legitimate authority does not need to monitor, threaten, or enforce constantly because subjects internalize the obligation to obey. This makes legitimate power more efficient, more stable, and more extensive than power based on coercion alone. A government that is seen as legitimate can tax, regulate, and mobilize without a police officer on every corner. A manager who is seen as legitimate can assign tasks and expect compliance without constant oversight. This efficiency is also what makes legitimacy attractive to those who seek power for questionable ends.</p>
+<p>However, legitimacy can also be manufactured, manipulated, or merely assumed. Propaganda, ritualistic procedures, and manufactured consent can create the appearance of legitimacy where none is warranted. This is why critical analysis of authority — distinguishing genuine from manufactured legitimacy — is an essential intellectual skill.</p>
+</section>
+<section id="conceptual-model-2" class="level3">
+<h3 class="anchored" data-anchor-id="conceptual-model-2">Conceptual Model</h3>
+<p>We model authority and legitimacy with four components:</p>
+<ol type="1">
+<li><strong>Source of legitimacy</strong> — the basis on which authority claims justification (tradition, expertise, law, procedure, charisma, morality, consent).</li>
+<li><strong>Recognition</strong> — the extent to which those subject to authority accept its legitimacy. Authority without recognition is ineffective.</li>
+<li><strong>Scope of authority</strong> — the domains over which the authority is accepted. A religious authority may be accepted in matters of doctrine but not in matters of medicine.</li>
+<li><strong>Depth of internalization</strong> — whether obedience is shallow (compliance under scrutiny) or deep (internalized norms and self-policing). Deep internalization produces obedience even in the absence of surveillance.</li>
+</ol>
+<p>These components interact. Authority with a weak source of legitimacy may still function if recognition is widespread. Authority with a strong source but contested recognition may face constant resistance. Scope boundaries are often sites of conflict — struggles over where authority begins and ends.</p>
+</section>
+<section id="key-distinctions-2" class="level3">
+<h3 class="anchored" data-anchor-id="key-distinctions-2">Key Distinctions</h3>
+<p><strong>Formal vs.&nbsp;informal authority.</strong> Formal authority is attached to an office or role (a judge, a CEO, a police officer). Informal authority arises from personal characteristics (expertise, wisdom, moral integrity) without formal position. Both can be legitimate, but they operate through different mechanisms and have different scopes.</p>
+<p><strong>Legitimate authority vs.&nbsp;perceived authority.</strong> An authority may be legitimate in a normative sense (justified) or merely perceived as legitimate (accepted). These are not the same. A regime may be widely accepted as legitimate (perceived) while being objectively unjust (normative critique). The model focuses on perceived legitimacy because that is what drives obedience, but the normative question — what makes authority <em>actually</em> justified — is a separate and important ethical inquiry.</p>
+<p><strong>Obedience vs.&nbsp;compliance vs.&nbsp;consent.</strong> Obedience is following a command because it comes from an authority — the source of the directive matters more than its content. Compliance is acting in accordance with a rule or request, possibly for strategic reasons (fear of punishment, expectation of reward, social conformity) rather than out of recognition of authority. Consent is voluntary agreement based on understanding, free choice, and genuine acceptance. These are often conflated, but they have very different implications for power analysis. A person who obeys out of habit, complies out of fear, and consents out of conviction are in fundamentally different relationships to authority. The stability of a power system depends heavily on which of these predominates.</p>
+<p><strong>Legitimacy crisis vs.&nbsp;legitimacy deficit.</strong> A legitimacy crisis occurs when an authority that was once accepted loses recognition — a sudden collapse of trust. A legitimacy deficit occurs when an authority never achieved full recognition — a persistent gap between claim and acceptance. Crises are dramatic and often lead to rapid change; deficits produce chronic instability and resistance.</p>
+</section>
+<section id="examples-2" class="level3">
+<h3 class="anchored" data-anchor-id="examples-2">Examples</h3>
+<p><em>Example 1 — Legal-rational authority.</em> A judge issues a ruling. The parties comply not because the judge has the physical power to enforce the ruling, but because the judge occupies a legally defined office, followed established procedures, and the legal system has widespread recognition as legitimate. Compliance is habitual, enforced not by the judge but by the entire apparatus of law and the social expectation of obedience.</p>
+<p><em>Example 2 — Expert authority.</em> A patient follows a doctor’s treatment recommendation. The doctor’s authority rests on recognized expertise, institutional credentials, and the social status of medicine. The patient complies not because the doctor could force them, but because they believe the doctor knows what is best. The power here is invisible precisely because it is accepted as legitimate.</p>
+<p><em>Example 3 — Legitimacy crisis.</em> A corporation faces a scandal when it is revealed that its leadership knowingly misled the public. Trust collapses. Employees, customers, and partners begin to question directives that were previously accepted without thought. The corporation’s authority, once taken for granted, must now be re-established or replaced. This is a legitimacy crisis — the gap between claim and recognition becomes visible and contested.</p>
+</section>
+<section id="boundary-and-misuse-2" class="level3">
+<h3 class="anchored" data-anchor-id="boundary-and-misuse-2">Boundary and Misuse</h3>
+<p>Authority is not the only form of power, and legitimacy is not always genuine. A regime may manufacture legitimacy through propaganda, controlled media, and ritualistic elections. The critical observer must distinguish between legitimacy that is earned and legitimacy that is manufactured. The model describes how legitimacy functions, but does not guarantee that any specific authority is justified.</p>
+<p>Second, this model can be used to manipulate legitimacy — to create the appearance of justification where none exists, to exploit tradition or expertise for unearned authority. Understanding the sources of legitimacy is a tool for both building good authority and for recognizing false authority.</p>
+<p>Third, obedience to authority is not always wrong. Some authority is necessary for coordination, safety, and justice. The goal is not to reject all authority, but to develop the capacity to evaluate authority critically — to know when to obey, when to question, and when to resist.</p>
+</section>
+<section id="connection-to-other-systems-2" class="level3">
+<h3 class="anchored" data-anchor-id="connection-to-other-systems-2">Connection to Other Systems</h3>
+<p>Authority and legitimacy connect deeply to Chapter 1’s concept of invisible power (legitimate authority is power that does not look like power). They connect to Chapter 2’s resource dependence (authority can substitute for resource control — you do not need to bribe someone if they accept your right to command). They connect to Part II on rules (authority is often embedded in rule systems). They connect to Part III on narrative (legitimacy is sustained by stories, justifications, and ideologies). They connect to Part IV on resistance (challenging legitimacy is a fundamental form of resistance). They connect to Part V on institutions (institutions are systems of authority made durable).</p>
+</section>
+<section id="personal-use-2" class="level3">
+<h3 class="anchored" data-anchor-id="personal-use-2">Personal Use</h3>
+<p>The reader can apply this model by examining the authorities in their own life. <em>Whose authority do I accept without question? On what basis? Is that basis justified? Where do I obey out of habit versus genuine consent? Where do I have authority over others, and is that authority legitimate in their eyes?</em> This self-examination is a practice of intellectual independence.</p>
+</section>
+<section id="chapter-summary-2" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-summary-2">Chapter Summary</h3>
+<p>Authority is the right to command; legitimacy is the recognition that this right is justified. Legitimate authority reduces the need for coercion by making obedience voluntary, habitual, and internalized. Legitimacy can arise from tradition, expertise, law, procedure, charisma, morality, or consent. But legitimacy can also be manufactured, and obedience to authority is not always virtuous. The critical task is to evaluate authority, not merely to accept or reject it.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./intro.html" class="pagination-link" aria-label="Reader Contract">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Reader Contract</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./part2.html" class="pagination-link" aria-label="Part II — Forms of Power">
+        <span class="nav-page-text">Part II — Forms of Power</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

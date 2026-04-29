@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Part V — Power Diagnosis – Power Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendix.html" rel="next">
+<link href="./part4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part5.html">Part V — Power Diagnosis</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Power Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reader Contract</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part I — What Is Power?</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part II — Forms of Power</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part III — Power in Human Systems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part IV — Power Dynamics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Part V — Power Diagnosis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendices</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chapter-15-seeing-hidden-power" id="toc-chapter-15-seeing-hidden-power" class="nav-link active" data-scroll-target="#chapter-15-seeing-hidden-power">Chapter 15 — Seeing Hidden Power</a>
+  <ul class="collapse">
+  <li><a href="#chapter-mission" id="toc-chapter-mission" class="nav-link" data-scroll-target="#chapter-mission">Chapter Mission</a></li>
+  <li><a href="#core-question" id="toc-core-question" class="nav-link" data-scroll-target="#core-question">Core Question</a></li>
+  <li><a href="#main-argument" id="toc-main-argument" class="nav-link" data-scroll-target="#main-argument">Main Argument</a></li>
+  <li><a href="#conceptual-model" id="toc-conceptual-model" class="nav-link" data-scroll-target="#conceptual-model">Conceptual Model</a></li>
+  <li><a href="#key-distinctions" id="toc-key-distinctions" class="nav-link" data-scroll-target="#key-distinctions">Key Distinctions</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples">Examples</a></li>
+  <li><a href="#boundary-and-misuse" id="toc-boundary-and-misuse" class="nav-link" data-scroll-target="#boundary-and-misuse">Boundary and Misuse</a></li>
+  <li><a href="#connection-to-other-systems" id="toc-connection-to-other-systems" class="nav-link" data-scroll-target="#connection-to-other-systems">Connection to Other Systems</a></li>
+  <li><a href="#personal-use" id="toc-personal-use" class="nav-link" data-scroll-target="#personal-use">Personal Use</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary">Chapter Summary</a></li>
+  </ul></li>
+  <li><a href="#chapter-16-power-failure-and-abuse" id="toc-chapter-16-power-failure-and-abuse" class="nav-link" data-scroll-target="#chapter-16-power-failure-and-abuse">Chapter 16 — Power Failure and Abuse</a>
+  <ul class="collapse">
+  <li><a href="#chapter-mission-1" id="toc-chapter-mission-1" class="nav-link" data-scroll-target="#chapter-mission-1">Chapter Mission</a></li>
+  <li><a href="#core-question-1" id="toc-core-question-1" class="nav-link" data-scroll-target="#core-question-1">Core Question</a></li>
+  <li><a href="#main-argument-1" id="toc-main-argument-1" class="nav-link" data-scroll-target="#main-argument-1">Main Argument</a></li>
+  <li><a href="#conceptual-model-1" id="toc-conceptual-model-1" class="nav-link" data-scroll-target="#conceptual-model-1">Conceptual Model</a></li>
+  <li><a href="#key-distinctions-1" id="toc-key-distinctions-1" class="nav-link" data-scroll-target="#key-distinctions-1">Key Distinctions</a></li>
+  <li><a href="#examples-1" id="toc-examples-1" class="nav-link" data-scroll-target="#examples-1">Examples</a></li>
+  <li><a href="#boundary-and-misuse-1" id="toc-boundary-and-misuse-1" class="nav-link" data-scroll-target="#boundary-and-misuse-1">Boundary and Misuse</a></li>
+  <li><a href="#connection-to-other-systems-1" id="toc-connection-to-other-systems-1" class="nav-link" data-scroll-target="#connection-to-other-systems-1">Connection to Other Systems</a></li>
+  <li><a href="#personal-use-1" id="toc-personal-use-1" class="nav-link" data-scroll-target="#personal-use-1">Personal Use</a></li>
+  <li><a href="#chapter-summary-1" id="toc-chapter-summary-1" class="nav-link" data-scroll-target="#chapter-summary-1">Chapter Summary</a></li>
+  </ul></li>
+  <li><a href="#chapter-17-ethical-power-and-legitimate-authority" id="toc-chapter-17-ethical-power-and-legitimate-authority" class="nav-link" data-scroll-target="#chapter-17-ethical-power-and-legitimate-authority">Chapter 17 — Ethical Power and Legitimate Authority</a>
+  <ul class="collapse">
+  <li><a href="#chapter-mission-2" id="toc-chapter-mission-2" class="nav-link" data-scroll-target="#chapter-mission-2">Chapter Mission</a></li>
+  <li><a href="#core-question-2" id="toc-core-question-2" class="nav-link" data-scroll-target="#core-question-2">Core Question</a></li>
+  <li><a href="#main-argument-2" id="toc-main-argument-2" class="nav-link" data-scroll-target="#main-argument-2">Main Argument</a></li>
+  <li><a href="#conceptual-model-2" id="toc-conceptual-model-2" class="nav-link" data-scroll-target="#conceptual-model-2">Conceptual Model</a></li>
+  <li><a href="#key-distinctions-2" id="toc-key-distinctions-2" class="nav-link" data-scroll-target="#key-distinctions-2">Key Distinctions</a></li>
+  <li><a href="#examples-2" id="toc-examples-2" class="nav-link" data-scroll-target="#examples-2">Examples</a></li>
+  <li><a href="#boundary-and-misuse-2" id="toc-boundary-and-misuse-2" class="nav-link" data-scroll-target="#boundary-and-misuse-2">Boundary and Misuse</a></li>
+  <li><a href="#connection-to-other-systems-2" id="toc-connection-to-other-systems-2" class="nav-link" data-scroll-target="#connection-to-other-systems-2">Connection to Other Systems</a></li>
+  <li><a href="#personal-use-2" id="toc-personal-use-2" class="nav-link" data-scroll-target="#personal-use-2">Personal Use</a></li>
+  <li><a href="#chapter-summary-2" id="toc-chapter-summary-2" class="nav-link" data-scroll-target="#chapter-summary-2">Chapter Summary</a></li>
+  </ul></li>
+  <li><a href="#chapter-18-the-power-model" id="toc-chapter-18-the-power-model" class="nav-link" data-scroll-target="#chapter-18-the-power-model">Chapter 18 — The Power Model</a>
+  <ul class="collapse">
+  <li><a href="#chapter-mission-3" id="toc-chapter-mission-3" class="nav-link" data-scroll-target="#chapter-mission-3">Chapter Mission</a></li>
+  <li><a href="#core-question-3" id="toc-core-question-3" class="nav-link" data-scroll-target="#core-question-3">Core Question</a></li>
+  <li><a href="#main-argument-3" id="toc-main-argument-3" class="nav-link" data-scroll-target="#main-argument-3">Main Argument</a></li>
+  <li><a href="#conceptual-model-the-thirteen-fields" id="toc-conceptual-model-the-thirteen-fields" class="nav-link" data-scroll-target="#conceptual-model-the-thirteen-fields">Conceptual Model: The Thirteen Fields</a></li>
+  <li><a href="#building-a-one-page-power-map" id="toc-building-a-one-page-power-map" class="nav-link" data-scroll-target="#building-a-one-page-power-map">Building a One-Page Power Map</a></li>
+  <li><a href="#how-to-apply-the-model" id="toc-how-to-apply-the-model" class="nav-link" data-scroll-target="#how-to-apply-the-model">How to Apply the Model</a></li>
+  <li><a href="#connection-to-other-systems-3" id="toc-connection-to-other-systems-3" class="nav-link" data-scroll-target="#connection-to-other-systems-3">Connection to Other Systems</a></li>
+  <li><a href="#personal-use-3" id="toc-personal-use-3" class="nav-link" data-scroll-target="#personal-use-3">Personal Use</a></li>
+  <li><a href="#chapter-summary-3" id="toc-chapter-summary-3" class="nav-link" data-scroll-target="#chapter-summary-3">Chapter Summary</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Part V — Power Diagnosis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Part Mission:</strong> This part turns power architecture from a theoretical framework into a practical diagnostic toolkit. It teaches the reader how to detect hidden power, recognize the structural signs of abuse, distinguish legitimate authority from domination, and apply the full Power Model systematically. Diagnosis precedes judgment. Before one can act ethically within a power structure, one must be able to see it clearly, name its components, and assess its effects.</p>
+<hr>
+<section id="chapter-15-seeing-hidden-power" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-15-seeing-hidden-power">Chapter 15 — Seeing Hidden Power</h2>
+<section id="chapter-mission" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-mission">Chapter Mission</h3>
+<p>To equip the reader with the perceptual tools needed to detect power that operates beneath the surface of ordinary life — power embedded in default settings, taken-for-granted rules, invisible incentives, classifications, silences, and asymmetries that are never explicitly stated.</p>
+</section>
+<section id="core-question" class="level3">
+<h3 class="anchored" data-anchor-id="core-question">Core Question</h3>
+<p>How does power become invisible, and what questions reveal it?</p>
+</section>
+<section id="main-argument" class="level3">
+<h3 class="anchored" data-anchor-id="main-argument">Main Argument</h3>
+<p>The most effective power is often the least visible. Power that must be constantly asserted, enforced, or justified is power that is already contested. Stable, deeply embedded power operates through structures that actors do not notice because they appear natural, neutral, technical, or inevitable. The task of diagnosis is not to find a hidden hand but to notice the conditions under which choices are made, the rules that are never written, and the alternatives that never arise. This chapter argues that the ability to see hidden power is the most fundamental diagnostic skill, because the most consequential forms of power are precisely those that do not announce themselves.</p>
+</section>
+<section id="conceptual-model" class="level3">
+<h3 class="anchored" data-anchor-id="conceptual-model">Conceptual Model</h3>
+<p>Hidden power can be modeled as operating along four axes of invisibility:</p>
+<ol type="1">
+<li><strong>Rule invisibility</strong> — Rules that are never stated but are consistently followed. Who can speak first. Whose time is treated as valuable. Which errors are forgiven and which are punished. These rules are learned through experience, not documentation. New entrants to a system must discover them through trial and error, while established members may not even recognize them as rules at all.</li>
+<li><strong>Choice invisibility</strong> — The set of options that never appear. When a decision is presented as a choice between A and B, the power lies in who decided that C, D, and E were not on the table. The structure of the menu is often more important than the selection from it. The most effective way to control a decision is to shape what is considered possible before the decision is made.</li>
+<li><strong>Cost invisibility</strong> — Who bears the unaccounted costs of a system. The person who must adapt to a broken process. The person whose time is consumed by compliance. The person whose labor is treated as background. These costs are rarely measured and rarely attributed. They accumulate silently, and those who bear them often internalize the burden as normal.</li>
+<li><strong>Normal invisibility</strong> — The definition of what is ordinary, expected, or neutral. The standard that is set by the most powerful actor and then treated as the baseline against which everyone else is measured. The person who defines “professional,” “qualified,” “reasonable,” or “cooperative” exercises power without appearing to do so, because the definition itself becomes the unquestioned starting point.</li>
+</ol>
+<p>To see hidden power, one asks: <em>Who controls the conditions under which others must act?</em></p>
+</section>
+<section id="key-distinctions" class="level3">
+<h3 class="anchored" data-anchor-id="key-distinctions">Key Distinctions</h3>
+<ul>
+<li><strong>Invisible power vs.&nbsp;secret power.</strong> Secret power is deliberately concealed through active measures — hiding documents, lying, creating false fronts. Invisible power is not concealed; it is simply not noticed because it has been naturalized. The distinction matters because secret power can be exposed through investigation, while invisible power requires a shift in perception.</li>
+<li><strong>Structural invisibility vs.&nbsp;strategic invisibility.</strong> Some power is invisible because of how systems are built (structural); some is invisible because actors deliberately avoid attention (strategic). A default setting in software is structurally invisible. A decision made in an unrecorded conversation is strategically invisible. The diagnosis must distinguish them, because the response differs.</li>
+<li><strong>Silence as absence vs.&nbsp;silence as effect.</strong> Silence may indicate that nothing is wrong, or it may indicate that speaking carries a cost too high to pay. The diagnostician must learn to read silence as data — to ask whether the quiet is peaceful or enforced. This requires understanding the cost structure of voice in the system.</li>
+</ul>
+</section>
+<section id="examples" class="level3">
+<h3 class="anchored" data-anchor-id="examples">Examples</h3>
+<ul>
+<li><strong>Default settings in software.</strong> A platform’s default privacy setting, default notification preference, or default sharing option is a rule that most users never change. The power lies not in forcing a choice but in setting the starting position. The architect of the default controls the outcome without commanding anyone. This is rule invisibility combined with choice invisibility: the user experiences their behavior as voluntary, yet the outcome was determined by the designer.</li>
+<li><strong>The unstated dress code.</strong> A workplace claims to have no dress code, yet patterns of evaluation reveal that certain styles of dress correlate with promotion, trust, and access. The hidden rule is enforced not by policy but by judgment. Those who violate the unstated code are not told they have violated a rule; they simply do not advance. This is normal invisibility — the definition of “professional appearance” is set by those already in power.</li>
+<li><strong>The meeting that happens before the meeting.</strong> Key decisions are made in informal conversations among a subset of participants. The formal meeting then ratifies what has already been decided. Those outside the pre-meeting are participating in a decision that has already been made. This is strategic invisibility: the real decision-making is moved to a space that is harder to observe.</li>
+</ul>
+</section>
+<section id="boundary-and-misuse" class="level3">
+<h3 class="anchored" data-anchor-id="boundary-and-misuse">Boundary and Misuse</h3>
+<p>Seeing hidden power can lead to paranoia — the belief that every unseen force is a conspiracy or that every default setting is a manipulation. The goal is not to attribute hidden power to malicious actors but to understand structural conditions. Invisible power is not always unjust. Some default settings are convenient. Some informal rules are efficient. Some pre-meetings are necessary for coordination. The diagnostic stance is descriptive before it is evaluative. The first question is not “Is this hidden power bad?” but “How does this hidden power operate, and who does it affect?”</p>
+</section>
+<section id="connection-to-other-systems" class="level3">
+<h3 class="anchored" data-anchor-id="connection-to-other-systems">Connection to Other Systems</h3>
+<p>The ability to see hidden power connects directly to <strong>Institution Architecture</strong> (which studies how rules, roles, and procedures shape behavior) and <strong>Technology Architecture</strong> (which studies how designed systems create default conditions). Hidden power is often embedded in the interface between human interaction and institutional design. The tools of <strong>Human Interaction Architecture</strong> — attention, framing, sequence, and setting — are also tools of hidden power. Understanding hidden power deepens one’s ability to analyze any system by revealing the layer of structure that operates beneath explicit rules and declared intentions.</p>
+</section>
+<section id="personal-use" class="level3">
+<h3 class="anchored" data-anchor-id="personal-use">Personal Use</h3>
+<p>To practice seeing hidden power, the reader can adopt a simple habit: for any recurring situation, ask three questions. (1) What is never said but always understood? (2) What options am I not seeing? (3) Who would benefit if I never asked these questions? Over time, these questions train perception to notice the structure beneath the surface. The reader can also practice reverse engineering: take a decision that was made and reconstruct the set of alternatives that were never considered. This reveals the choice architecture that shaped the outcome.</p>
+</section>
+<section id="chapter-summary" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-summary">Chapter Summary</h3>
+<p>Hidden power is power that operates through defaults, unstated rules, invisible costs, and definitions of normal. It is not necessarily secret or malicious, but it shapes action more reliably than overt command because it operates below the threshold of conscious attention. To see it, one must learn to notice the conditions under which choices are made, the alternatives that are absent, the costs that go unrecorded, and the asymmetries that are treated as natural. The fundamental diagnostic question is: <em>Who controls the conditions under which others must act?</em></p>
+<hr>
+</section>
+</section>
+<section id="chapter-16-power-failure-and-abuse" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-16-power-failure-and-abuse">Chapter 16 — Power Failure and Abuse</h2>
+<section id="chapter-mission-1" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-mission-1">Chapter Mission</h3>
+<p>To provide a clear, structural framework for recognizing when power has become abusive — not through moral rhetoric but through observable patterns of unaccountability, disproportionality, opacity, dependency exploitation, and the absence of effective challenge. This chapter aims to replace vague condemnation with precise diagnosis.</p>
+</section>
+<section id="core-question-1" class="level3">
+<h3 class="anchored" data-anchor-id="core-question-1">Core Question</h3>
+<p>What are the structural signatures of power that has failed or become abusive?</p>
+</section>
+<section id="main-argument-1" class="level3">
+<h3 class="anchored" data-anchor-id="main-argument-1">Main Argument</h3>
+<p>Power becomes abusive not because of the character of the power-holder but because of the structure within which power operates. Abuse is a systemic condition that emerges when power is unaccountable, disproportionate, opaque, dependency-exploiting, or impossible to challenge. The personal cruelty of a bad actor is a surface symptom; the deeper cause is a structure that permits cruelty to go unchecked. Diagnosis must therefore focus on structural conditions, not moral character. This is not to excuse individual responsibility but to recognize that even well-intentioned actors will drift toward abusive behavior when placed in structures that reward or permit it.</p>
+</section>
+<section id="conceptual-model-1" class="level3">
+<h3 class="anchored" data-anchor-id="conceptual-model-1">Conceptual Model</h3>
+<p>Abusive power can be diagnosed through five structural signatures:</p>
+<ol type="1">
+<li><strong>Unaccountability.</strong> The power-holder cannot be called to answer for their actions. There is no mechanism for review, appeal, transparency, or consequence. The more unaccountable a power is, the more likely it is to drift toward abuse, regardless of the intentions of the person holding it. Unaccountability is the most fundamental signature because it removes the feedback loop that keeps power disciplined.</li>
+<li><strong>Disproportionality.</strong> The power wielded far exceeds what is necessary for the legitimate purpose. A minor violation receives a devastating penalty. A small mistake leads to permanent exclusion. The gap between action and consequence signals that power is not being used for coordination but for domination. Disproportionality often reveals that the real purpose of the power is not the stated one.</li>
+<li><strong>Opacity.</strong> The rules, criteria, and reasoning behind decisions are invisible to those affected. People are judged by standards they cannot know. Decisions are made through processes they cannot observe. Opacity shields power from challenge and enables arbitrary action. Without transparency, accountability cannot function.</li>
+<li><strong>Dependency exploitation.</strong> The power-holder controls something the other party needs and cannot replace, and uses that control to extract compliance, labor, loyalty, or silence beyond what is justified. The dependency is not merely present but actively leveraged. Exploitation turns a structural asymmetry into a tool of extraction.</li>
+<li><strong>Immunity from challenge.</strong> Any attempt to question, resist, or appeal the power is met with retaliation, dismissal, or cost. The path of challenge is blocked or made prohibitively expensive. When power cannot be challenged, it cannot be corrected. Immunity from challenge is the signature that locks all the others into place.</li>
+</ol>
+<p>These five signatures rarely appear alone. They reinforce each other. Opacity enables unaccountability. Unaccountability enables disproportionality. Dependency exploitation is strengthened by immunity from challenge. Together, they form a system of power that is self-protecting and self-reinforcing.</p>
+</section>
+<section id="key-distinctions-1" class="level3">
+<h3 class="anchored" data-anchor-id="key-distinctions-1">Key Distinctions</h3>
+<ul>
+<li><strong>Abuse vs.&nbsp;hard use.</strong> Not all firm exercise of power is abuse. A teacher who gives a failing grade for incomplete work is using power firmly but accountably. Abuse occurs when the grade is given arbitrarily, without transparent criteria, without appeal, or as punishment for something unrelated to performance. The distinction lies in the structure, not the severity.</li>
+<li><strong>Structural abuse vs.&nbsp;individual misconduct.</strong> Individual misconduct can occur even in well-structured systems; a fair system can still contain unfair actors. Structural abuse is a pattern that the system produces reliably, regardless of who occupies the role. The diagnosis must distinguish the two, because the remedy differs: individual misconduct requires accountability mechanisms; structural abuse requires system redesign.</li>
+<li><strong>Corruption vs.&nbsp;capture.</strong> Corruption is the direct exchange of official power for private benefit — a bribe, a kickback, a favor. Capture is a structural condition in which the institution designed to regulate or oversee an industry becomes dependent on or aligned with that industry. Both are failures, but they require different diagnostic tools and different remedies.</li>
+</ul>
+</section>
+<section id="examples-1" class="level3">
+<h3 class="anchored" data-anchor-id="examples-1">Examples</h3>
+<ul>
+<li><strong>The unaccountable supervisor.</strong> A manager who can assign work, evaluate performance, and determine promotion, but whose decisions are never reviewed, whose criteria are never explained, and against whom no complaint can succeed, operates within an abusive structure even if they are personally kind. The structure invites abuse because it removes the conditions that keep power disciplined. Over time, even a well-meaning supervisor will develop blind spots and biases that go uncorrected.</li>
+<li><strong>Surveillance without limits.</strong> An organization that monitors employee communications, movement, and behavior without clear boundaries, without consent, without transparency about how data is used, and without recourse for those who object, creates a structure of opacity and dependency exploitation. The surveillance itself may be legal; the structural pattern is abusive because it combines opacity (employees do not know what data is collected or how it is used), dependency exploitation (employees cannot refuse without risking their jobs), and immunity from challenge (there is no avenue to contest or limit the surveillance).</li>
+<li><strong>The institution that protects its own.</strong> A school, hospital, or religious organization in which complaints of harm are handled internally, records are sealed, accusers are pressured to remain silent, and the accused are protected by institutional loyalty, exhibits all five signatures: unaccountability (no external review), opacity (processes are secret), dependency exploitation (victims depend on the institution for care, education, or community), disproportionality (the institution’s reputation is valued above individual safety), and immunity from challenge (accusers face retaliation).</li>
+</ul>
+</section>
+<section id="boundary-and-misuse-1" class="level3">
+<h3 class="anchored" data-anchor-id="boundary-and-misuse-1">Boundary and Misuse</h3>
+<p>The framework of structural abuse must not be used to label every difficult interaction as abuse. Disagreement, conflict, strictness, and high standards are not abuse. The five signatures provide a threshold: abuse is present when power is structurally unaccountable, disproportionate, opaque, dependency-exploiting, and immune to challenge. Applying the label without meeting these criteria dilutes the concept and harms genuine victims by making the category too broad to be meaningful. The framework is a diagnostic tool, not a rhetorical weapon.</p>
+</section>
+<section id="connection-to-other-systems-1" class="level3">
+<h3 class="anchored" data-anchor-id="connection-to-other-systems-1">Connection to Other Systems</h3>
+<p>Power failure and abuse connect directly to <strong>Institution Architecture</strong> (which studies how institutional design creates or prevents accountability), <strong>World System Architecture</strong> (which studies how global structures enable impunity across borders), and <strong>Human Interaction Architecture</strong> (which studies how face-to-face dynamics of fear, silence, and compliance enable abuse to persist at the interpersonal level). Understanding abuse requires understanding how systems fail, not just how individuals behave. The five signatures can be applied at any scale, from a family to a global institution.</p>
+</section>
+<section id="personal-use-1" class="level3">
+<h3 class="anchored" data-anchor-id="personal-use-1">Personal Use</h3>
+<p>The reader can use the five signatures as a personal diagnostic checklist. When a situation feels wrong but is hard to name, run through each signature: Is there accountability? Is the power proportional? Is the process transparent? Is my dependency being exploited? Can I challenge this without retaliation? The checklist turns an emotional response into a structural assessment. It also helps in reverse: if one is accused of abusing power, the five signatures provide a framework for honest self-examination.</p>
+</section>
+<section id="chapter-summary-1" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-summary-1">Chapter Summary</h3>
+<p>Power fails and becomes abusive when it is structurally unaccountable, disproportionate, opaque, dependency-exploiting, and immune to challenge. These five signatures form a diagnostic framework that shifts attention from individual character to systemic conditions. Abuse is not primarily a moral failing; it is a structural pattern. Diagnosis is the first step toward correction, exit, or resistance. Without accurate diagnosis, responses to abuse are likely to be ineffective or counterproductive.</p>
+<hr>
+</section>
+</section>
+<section id="chapter-17-ethical-power-and-legitimate-authority" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-17-ethical-power-and-legitimate-authority">Chapter 17 — Ethical Power and Legitimate Authority</h2>
+<section id="chapter-mission-2" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-mission-2">Chapter Mission</h3>
+<p>To establish the criteria by which power can be judged legitimate, ethical, and worthy of consent, and to distinguish legitimate authority from mere domination dressed in acceptable language. This chapter provides a constructive counterpart to the diagnostic framework of abuse: it defines what power should look like when it functions well.</p>
+</section>
+<section id="core-question-2" class="level3">
+<h3 class="anchored" data-anchor-id="core-question-2">Core Question</h3>
+<p>What makes power ethical, and how can legitimate authority be recognized and maintained?</p>
+</section>
+<section id="main-argument-2" class="level3">
+<h3 class="anchored" data-anchor-id="main-argument-2">Main Argument</h3>
+<p>Ethical power does not deny that it is power. It accepts the responsibility that comes with shaping the conditions of others’ action, and it builds structures that keep that power accountable, bounded, justified, and oriented toward protection or shared flourishing. Legitimate authority is not the absence of power; it is power that meets structural conditions of legitimacy. These conditions can be specified, assessed, and maintained. Ethical power is not weaker than abusive power; it is more stable, because it does not depend on fear, opacity, or the inability to leave. A structure built on ethical foundations can withstand scrutiny, challenge, and turnover in ways that abusive structures cannot.</p>
+</section>
+<section id="conceptual-model-2" class="level3">
+<h3 class="anchored" data-anchor-id="conceptual-model-2">Conceptual Model</h3>
+<p>Ethical power can be modeled through seven structural conditions:</p>
+<ol type="1">
+<li><strong>Accountability.</strong> The power-holder can be called to answer. There are mechanisms for review, appeal, transparency, and consequence. Accountability is not merely formal — it must be real and usable by those with less power. A published policy that no one can actually invoke is not accountability.</li>
+<li><strong>Proportionality.</strong> The power exercised is commensurate with the purpose. The response matches the situation. Force is not used where persuasion suffices. Exclusion is not used where warning would serve. Proportionality requires judgment, not formula, but the principle is clear: the weight of power should match the weight of the need.</li>
+<li><strong>Transparency.</strong> The criteria, reasoning, and process of decision-making are visible to those affected. People know the rules by which they are judged. They can see how decisions are made. Transparency is the precondition for accountability and for consent.</li>
+<li><strong>Reversibility.</strong> Decisions can be revisited, corrected, or appealed. Mistakes are acknowledged and remedied. Power that cannot reverse itself is power that cannot learn. Reversibility is the mechanism that keeps power corrigible over time.</li>
+<li><strong>Consent (real).</strong> Those subject to the power have given meaningful consent — not coerced, not manufactured, not assumed. Consent requires knowledge, alternatives, and the ability to refuse without catastrophic cost. Real consent is the foundation of legitimacy in any system that claims to respect the agency of those within it.</li>
+<li><strong>Boundary.</strong> The scope of power is clearly defined and respected. There are things the power-holder cannot do, areas they cannot enter, decisions they cannot make unilaterally. Limits are not weaknesses; they are the structure that prevents mission creep into domination.</li>
+<li><strong>Orientation.</strong> The power is directed toward a legitimate purpose: protection, coordination, enablement, care, or shared flourishing. It serves the needs of those under it, not merely the interests of those holding it. Orientation is the condition that answers the question “Why does this power exist?”</li>
+</ol>
+<p>These conditions are not ideals; they are design requirements. Any institution, relationship, or system that claims legitimate authority must satisfy them to some meaningful degree. The more conditions that are absent, the more the authority is a facade for domination.</p>
+</section>
+<section id="key-distinctions-2" class="level3">
+<h3 class="anchored" data-anchor-id="key-distinctions-2">Key Distinctions</h3>
+<ul>
+<li><strong>Legitimacy vs.&nbsp;legality.</strong> Legality means the power is permitted by law. Legitimacy means the power is justified in the eyes of those subject to it. A law can be legal but illegitimate. A regime can be lawful but have no moral authority. Legitimacy is the deeper condition; legality without legitimacy is brittle.</li>
+<li><strong>Authority vs.&nbsp;power.</strong> Authority is power that is recognized as justified. Not all power is authority. Not all authority is legitimate — some authority is accepted out of fear or habit rather than genuine recognition. Legitimate authority is authority that meets the seven conditions.</li>
+<li><strong>Ethical power vs.&nbsp;weak power.</strong> Ethical power is not soft power. It can be firm, decisive, and consequential. The difference is that its firmness is accountable, proportional, transparent, and bounded. A surgeon using a scalpel is exercising significant power; the power is ethical because it is bounded by consent, competence, accountability, and orientation toward the patient’s well-being. A parent setting a firm boundary with a child is exercising ethical power when it is proportional, transparent in reasoning, and oriented toward the child’s protection.</li>
+</ul>
+</section>
+<section id="examples-2" class="level3">
+<h3 class="anchored" data-anchor-id="examples-2">Examples</h3>
+<ul>
+<li><strong>The accountable judge.</strong> A judge who explains rulings in writing, whose decisions can be appealed, who is bound by precedent and statute, who is subject to ethical review, and who is removable for misconduct, exercises legitimate authority. The power is real and significant, but it meets the structural conditions. Those who appear before the judge may disagree with the ruling, but they can see the reasoning, appeal the decision, and trust that the process has integrity.</li>
+<li><strong>The ethical manager.</strong> A manager who sets clear expectations, evaluates by transparent criteria, invites feedback, accepts appeals, and limits their own discretion operates within an ethical structure. Team members may still disagree with decisions, but they can see the reasoning, challenge it, and trust that the process is fair. The manager’s power is not diminished by these constraints; it is made legitimate and therefore more stable.</li>
+<li><strong>The responsible platform.</strong> A digital platform that explains its moderation rules, provides appeals, publishes transparency reports, limits data collection, and allows users to export their data and leave, exercises platform power more ethically than one that does none of these things. The platform still has enormous power, but that power is bounded, transparent, and reversible, which makes it more legitimate.</li>
+</ul>
+</section>
+<section id="boundary-and-misuse-2" class="level3">
+<h3 class="anchored" data-anchor-id="boundary-and-misuse-2">Boundary and Misuse</h3>
+<p>The seven conditions must not be used to claim that every power structure that meets them is beyond criticism. They are a diagnostic baseline, not a certificate of perfection. A structure can meet all seven conditions and still produce harmful outcomes — but the harm will be visible, challengeable, and correctable, which is the best that structural design can guarantee. There is no such thing as perfectly ethical power; there is only power that is structured to remain accountable and corrigible. The framework is also vulnerable to superficial compliance: an institution can create the appearance of accountability, transparency, and consent without the substance. Diagnosis must look at actual operation, not stated policy.</p>
+</section>
+<section id="connection-to-other-systems-2" class="level3">
+<h3 class="anchored" data-anchor-id="connection-to-other-systems-2">Connection to Other Systems</h3>
+<p>Ethical power connects directly to <strong>Institution Architecture</strong> (which studies how institutional design creates legitimacy), <strong>World System Architecture</strong> (which studies how global governance structures attempt legitimacy across diverse populations), and <strong>Human Interaction Architecture</strong> (which studies how trust, respect, and accountability operate in face-to-face relationships). The ethical use of power is a design problem, not merely a personal virtue. Any system that claims authority must answer the question: how are the seven conditions built into its structure?</p>
+</section>
+<section id="personal-use-2" class="level3">
+<h3 class="anchored" data-anchor-id="personal-use-2">Personal Use</h3>
+<p>The reader can use the seven conditions as a personal standard for exercising power and for evaluating the authority they are asked to accept. Before accepting a position of authority, ask: Will I be accountable? Will my power be bounded? Can those under me challenge my decisions? Before consenting to an authority, ask: Is this power transparent? Proportional? Reversible? Oriented toward my protection? These questions turn ethical power from an abstraction into a practical test. The seven conditions also serve as a design checklist for anyone building or reforming an institution.</p>
+</section>
+<section id="chapter-summary-2" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-summary-2">Chapter Summary</h3>
+<p>Ethical power is not the absence of power. It is power that is accountable, proportional, transparent, reversible, consent-based, bounded, and oriented toward legitimate purposes. These seven conditions are structural design requirements, not moral aspirations. Legitimate authority is power that meets these conditions to a meaningful degree. The task of diagnosis is to assess power against these criteria, not to pretend that power can be eliminated or that all power is equally problematic. Ethical power is not a contradiction in terms; it is the only form of power that can be stable, trusted, and durable over time.</p>
+<hr>
+</section>
+</section>
+<section id="chapter-18-the-power-model" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-18-the-power-model">Chapter 18 — The Power Model</h2>
+<section id="chapter-mission-3" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-mission-3">Chapter Mission</h3>
+<p>To synthesize the entire book into a single, reusable diagnostic framework — the Power Model — and to demonstrate how it can be applied to any system, situation, or relationship to produce a clear power map. This chapter is the practical culmination of everything that has come before.</p>
+</section>
+<section id="core-question-3" class="level3">
+<h3 class="anchored" data-anchor-id="core-question-3">Core Question</h3>
+<p>How can the thirteen fields of the Power Model be used systematically to diagnose power in any context?</p>
+</section>
+<section id="main-argument-3" class="level3">
+<h3 class="anchored" data-anchor-id="main-argument-3">Main Argument</h3>
+<p>Power architecture is most useful not as a theory but as a practical model that can be applied in minutes to any situation. The Power Model provides thirteen fields of analysis that, together, produce a comprehensive picture of how power operates in a given system. When used methodically, it transforms vague feelings of discomfort, confusion, or powerlessness into precise structural diagnosis. The model is a thinking tool, not a formula. It organizes attention so that nothing essential is overlooked. The person who internalizes this model carries a portable diagnostic capability that can be deployed in any context.</p>
+</section>
+<section id="conceptual-model-the-thirteen-fields" class="level3">
+<h3 class="anchored" data-anchor-id="conceptual-model-the-thirteen-fields">Conceptual Model: The Thirteen Fields</h3>
+<p>The Power Model consists of thirteen fields. Each field represents a dimension along which power can be analyzed. They are presented here as a diagnostic sequence, though in practice the analysis is iterative and fields inform each other.</p>
+<p><strong>1. Actor.</strong> Who are the relevant actors? Individuals, groups, organizations, institutions, platforms, or automated systems. Map all parties who hold, exercise, are subject to, or resist power in the situation. Actors may be visible or hidden, formal or informal, human or algorithmic.</p>
+<p><strong>2. Resource.</strong> What resources are controlled? Money, force, land, knowledge, credentials, technology, data, attention, affection, legitimacy, access, labor, time, or institutional position. Identify not only material resources but also symbolic, relational, and informational ones. The most important resources are often the least tangible.</p>
+<p><strong>3. Dependency.</strong> Who depends on whom for what? How replaceable is each actor? Dependency is the structural condition that gives resources their power. Without dependency, resource control produces little leverage. Mapping dependency reveals the core asymmetry of the power structure.</p>
+<p><strong>4. Rule-Making.</strong> Who can set, change, interpret, or selectively apply the rules? Rules include formal policies, laws, contracts, and terms of service, as well as informal norms, expectations, and conventions. Rule-making power is often the most consequential because it shapes all subsequent interaction.</p>
+<p><strong>5. Enforcement.</strong> Who can punish, reward, exclude, delay, rank, shame, promote, demote, silence, or protect? Enforcement is the mechanism that makes rules matter. A rule without enforcement is a suggestion.</p>
+<p><strong>6. Legitimacy.</strong> Why is this power accepted, tolerated, obeyed, or internalized? Legitimacy may rest on law, tradition, expertise, consent, performance, fear, habit, or the absence of alternatives. Understanding legitimacy is key to understanding stability.</p>
+<p><strong>7. Incentive.</strong> What behavior does the structure reward, punish, make easier, harder, visible, or invisible? Incentives shape action without commands. They are the most efficient form of power because they require no ongoing enforcement.</p>
+<p><strong>8. Information.</strong> Who knows what? Who can observe, measure, classify, hide, leak, frame, or verify? Information asymmetry is one of the most common sources of power. Controlling what others know is often more effective than controlling what they do.</p>
+<p><strong>9. Narrative.</strong> Who can define meaning, normality, morality, success, failure, danger, dignity, or blame? Narrative power shapes how people interpret their situation. It operates before decisions are made, by shaping the framework within which decisions are evaluated.</p>
+<p><strong>10. Visibility.</strong> Who is seen, recognized, counted, ignored, erased, exposed, or made legible? Visibility determines whose experience is treated as real, whose contributions are recognized, and whose suffering is acknowledged.</p>
+<p><strong>11. Exit.</strong> Who can leave, switch, refuse, relocate, resign, disconnect, diversify, or survive without the relationship? Exit power is often more decisive than voice power. The ability to walk away is the ultimate check on exploitation.</p>
+<p><strong>12. Resistance.</strong> How can power be challenged, negotiated, bypassed, distributed, checked, or reversed? Resistance is not the opposite of power but a response to it. Mapping resistance reveals the points of leverage and vulnerability in the system.</p>
+<p><strong>13. Ethics.</strong> Is this power legitimate, accountable, proportional, transparent, consent-based, reversible, and bounded? Ethics is not a separate domain; it is a field of analysis that judges the entire structure. It asks the final evaluative question: is this power structure one that should exist, and if so, under what conditions?</p>
+</section>
+<section id="building-a-one-page-power-map" class="level3">
+<h3 class="anchored" data-anchor-id="building-a-one-page-power-map">Building a One-Page Power Map</h3>
+<p>To build a power map for any situation, take a single sheet of paper and divide it into four quadrants:</p>
+<ul>
+<li><strong>Quadrant 1 (Actors and Resources):</strong> List the key actors and the resources they control. Note which actors have multiple resources and which have few.</li>
+<li><strong>Quadrant 2 (Dependencies and Rules):</strong> Map who depends on whom, and who makes and enforces the rules. Draw arrows to indicate dependency direction. Circle the most asymmetric dependency.</li>
+<li><strong>Quadrant 3 (Information, Narrative, Visibility):</strong> Describe the information flows, the dominant narratives, and who is visible or invisible. Note what is not being said and who is not being seen.</li>
+<li><strong>Quadrant 4 (Exit, Resistance, Ethics):</strong> Assess who can leave, how power is challenged, and whether the structure meets ethical conditions. This quadrant evaluates the robustness and legitimacy of the system.</li>
+</ul>
+<p>This one-page map is not a complete analysis. It is a rapid diagnostic that captures the essential features. It can be drawn in fifteen minutes and provides enough structure to guide further inquiry, strategic action, or ethical judgment.</p>
+</section>
+<section id="how-to-apply-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-apply-the-model">How to Apply the Model</h3>
+<p>To use the Power Model, follow this sequence:</p>
+<ol type="1">
+<li><strong>Identify the situation.</strong> Choose a specific relationship, organization, transaction, or system. The model works best on concrete situations, not abstractions.</li>
+<li><strong>Map the actors.</strong> Start with actors. Without knowing who is involved, the other fields have no anchor.</li>
+<li><strong>Follow the dependency.</strong> Identify the most asymmetric dependency. This is often the core of the power structure.</li>
+<li><strong>Trace the rules and enforcement.</strong> Who made the rules? Who enforces them? Who is exempt?</li>
+<li><strong>Check legitimacy and incentives.</strong> Why is this structure accepted? What behavior does it encourage?</li>
+<li><strong>Examine information and narrative.</strong> Who controls what is known and how it is interpreted?</li>
+<li><strong>Assess visibility and exit.</strong> Who is seen and who can leave?</li>
+<li><strong>Identify resistance.</strong> How is power challenged or checked?</li>
+<li><strong>Evaluate ethics.</strong> Does this structure meet the conditions of ethical power?</li>
+</ol>
+<p>The sequence is a guide, not a script. The analyst will move back and forth between fields as patterns emerge. With practice, the sequence becomes intuitive and can be run through in minutes.</p>
+</section>
+<section id="connection-to-other-systems-3" class="level3">
+<h3 class="anchored" data-anchor-id="connection-to-other-systems-3">Connection to Other Systems</h3>
+<p>The Power Model is designed to integrate with the broader World Architecture Series. It connects to:</p>
+<ul>
+<li><strong>World System Architecture</strong> — by providing the power dimension of global systems: trade, governance, law, finance, and security.</li>
+<li><strong>Institution Architecture</strong> — by providing the power analysis layer for institutional design: how rules, roles, and procedures distribute or concentrate power.</li>
+<li><strong>Industry Architecture</strong> — by providing the power analysis for market structures, supply chains, and industry governance.</li>
+<li><strong>Technology Architecture</strong> — by providing the power analysis for designed systems: platforms, algorithms, interfaces, and data systems.</li>
+<li><strong>Human Interaction Architecture</strong> — by providing the power analysis for face-to-face relationships: trust, dependency, care, and conflict.</li>
+<li><strong>Personal Learning</strong> — by providing a reusable model for understanding one’s own position in any power structure and making strategic, ethical decisions.</li>
+</ul>
+<p>The Power Model is not a replacement for these architectures. It is a cross-cutting analytic layer that can be applied within any of them. It enriches each architecture by adding a power dimension that is often implicit but rarely made explicit.</p>
+</section>
+<section id="personal-use-3" class="level3">
+<h3 class="anchored" data-anchor-id="personal-use-3">Personal Use</h3>
+<p>The Power Model is designed to be carried in the mind and applied in real time. The reader who internalizes the thirteen fields can run through them in any situation — a job offer, a negotiation, a conflict, a new team, a platform change, a family decision — and quickly assess the power structure. Over time, the model becomes automatic. The goal is not to become paranoid or calculating but to become perceptive, strategic, and ethically grounded. The model serves the person, not the other way around. It is a tool for clarity, not for manipulation.</p>
+</section>
+<section id="chapter-summary-3" class="level3">
+<h3 class="anchored" data-anchor-id="chapter-summary-3">Chapter Summary</h3>
+<p>The Power Model provides thirteen fields — Actor, Resource, Dependency, Rule-Making, Enforcement, Legitimacy, Incentive, Information, Narrative, Visibility, Exit, Resistance, and Ethics — that together form a complete diagnostic framework for power in any system. Applied methodically, it produces a one-page power map that reveals who holds power, how it operates, where it fails, and what can be done. The model is a practical thinking tool, not a theoretical abstraction. It connects the study of power to every other domain of architecture and equips the reader to see, diagnose, and respond to power with clarity and integrity. The entire book has been leading to this model; the model is meant to be used, not merely understood.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./part4.html" class="pagination-link" aria-label="Part IV — Power Dynamics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Part IV — Power Dynamics</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./appendix.html" class="pagination-link" aria-label="Appendices">
+        <span class="nav-page-text">Appendices</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
